@@ -1,0 +1,8 @@
+# Working on Dead Below Zero
+
+- Use Godot 4.4.1 stable, GDScript, tab indentation and snake_case. Keep changes local to the requested system. Preserve existing saves and separate record schema versions from release versions.
+- menu.tscn starts the game. menu.gd and settings.gd handle front-end navigation. session.gd carries difficulty and records between scenes. main.tscn runs game.gd with waves.gd, encounter.gd, actors/, maps/quay.gd, shop.gd, weapons/ and perks/. Keep balance data in the roster, arsenal and catalog. controls.gd maps gamepad input. hud.gd, effects.gd and sound.gd handle presentation.
+- Keep source/.gdignore. Retain Blender sources and generators there. Review output paths before running generators. Export GLB and WAV files into runtime folders and reimport in Godot. Commit .import and .uid sidecars. Record provenance in ASSET-LICENSES.md. Never commit .godot or credentials.
+- Import before tests. Use an isolated user profile to protect saves. Run `godot --headless --script tests/release.gd` and repeat for version, loop, controller, records, progression, presentation, routes, milestone, run_round, stress and soak. Check assertions and completion messages. The soak test is assisted. Use tests/render.gd only in a scratch copy because it writes screenshots.
+- Preserve the active enemy cap and bounded audio pool. Compare stress timings and tests/bench.gd frame times on matching hardware and presets. Investigate regressions against the same workload. No minimum FPS has been established.
+- Follow VERSIONING.md. Inspect Windows properties, smoke-test the extracted archive, review licensing and verify the exact tagged commit and downloaded checksum. Keep generated packages outside Git.

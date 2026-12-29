@@ -1,0 +1,23 @@
+Dead Below Zero v0.1 | Public Alpha | Windows x64
+
+Extract the entire ZIP. Run DeadBelowZero.exe, choose difficulty and select Play.
+No Godot installation or account required. This build is unsigned. Scores are local.
+Physical controller compatibility is still being tested.
+
+| Action | Keyboard and mouse | Xbox-compatible controller |
+| Move / sprint | WASD / hold Shift | Left stick / hold left stick click |
+| Aim / fire | Mouse / left button | Right stick / right trigger |
+| Reload | R | X |
+| Interact or buy | E | A |
+| Change weapons | 1, 2 or wheel | Y |
+| Pause or resume | Esc | Start |
+| Navigate / confirm / back | Arrows / Enter / Esc | D-pad / A / B |
+| Toggle damage numbers | N | Keyboard only |
+
+Open Settings to adjust graphics, four audio levels and both stick dead zones. Use Back to save. Pause to restart or return to the main menu.
+
+Open the west gate to activate power. The east yard contains The Overclocker. The free pistol rack is on the south edge.
+
+High Scores ranks the ten best local runs by points earned before purchases. Cleared rounds exclude the unfinished round. Runs are recorded after the first round starts, on death, restart, return to menu or normal window close. Paused time is excluded.
+
+Windows saves are in %APPDATA%\Godot\app_userdata\Dead Below Zero. The game uses records.json, its recovery copy records.json.bak, and presentation.cfg. Credits and license notices are included alongside the game.

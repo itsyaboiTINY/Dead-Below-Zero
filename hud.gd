@@ -88,8 +88,14 @@ func status(game,p):
 			slab(x,668,39,39,LINE)
 			slab(x+1,669,37,37,DARK)
 			center(x+19,693,"-",16,FADED)
-	label(514,681,"1 / 2   SWITCH      E   USE",13,PAPER)
-	label(514,703,"SHIFT   RUN        R   RELOAD",12,FADED)
+	if p.minigun_time > 0:
+		var timer_color = ALERT if p.minigun_time < 3 else GOLD
+		label(514,682,"MINIGUN   %.1f s" % p.minigun_time,18,timer_color)
+		stripe(514,695,200,6,LINE)
+		stripe(514,695,200*p.minigun_time/game.Gun.MINIGUN_SECONDS,6,timer_color)
+	else:
+		label(514,681,"1 / 2   SWITCH      E   USE",13,PAPER)
+		label(514,703,"SHIFT   RUN        R   RELOAD",12,FADED)
 	stripe(736,664,1,46,LINE)
 	for i in 2:
 		var active = p.slot==i
@@ -138,6 +144,14 @@ func _draw():
 	var waves = game.waves
 	var cam = game.camera
 	world_labels(game,cam)
+	if game.drop_time > 0 and not game.ended:
+		var pos = cam.unproject_position(game.drop_pos)
+		var tint = ALERT if game.drop_time < 3 else GOLD
+		draw_circle(pos,19,DARK)
+		draw_arc(pos,19,-PI/2,TAU*game.drop_time/game.DROP_SECONDS-PI/2,40,tint,3,true)
+		for i in 6:
+			draw_circle(pos+Vector2.RIGHT.rotated(i*TAU/6+game.drop_time)*10,3,tint)
+		badge(pos+Vector2(0,36 if pos.y<120 else -36),"MINIGUN  %ds" % ceili(game.drop_time),tint)
 	if p.immunity>.4 and not game.ended:
 		var attention = clampf((p.immunity-.4)*4.,0.,1.)
 		var hit = game.hit_dir
@@ -170,6 +184,6 @@ func _draw():
 		badge(Vector2(640,prompt_y),game.notice,GOLD,17)
 	elif shop != null:
 		badge(Vector2(640,prompt_y),game.Shop.offer(game,shop).text,ICE,17)
-	if not p.weapon.rounds and p.weapon.remaining<=0:
+	if not p.firing_weapon.rounds and p.firing_weapon.remaining<=0:
 		badge(Vector2(640,prompt_y-40),"EMPTY   /   Find ammo or the free pistol",GOLD,15)
 

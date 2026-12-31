@@ -2,6 +2,9 @@
 
 ## v0.2 (unreleased)
 
+- The fifth kill drops a Minigun. Run over the gold marker within 10 seconds for 12 seconds of unlimited fire. The next drop takes 15–25 kills after the pickup or effect expires.
+- Added rotating barrels, a pickup countdown and a HUD timer. The Minigun uses neither weapon slot and leaves regular ammo intact. Pausing freezes both timers.
+
 - Added the Harpoon rifle to the northwest rack in Maintenance Bay for 1,250 points and to the Mystery cache. It uses the existing rifle model and supports all three Overclocker tiers.
 - Each shot deals 160 base damage to each of the first two enemies in line. Cover blocks penetration. The rifle holds five rounds with 40 in reserve and takes two seconds to reload.
 - Added regression checks for single-target pistol shots, piercing target order, kill rewards and cover. Existing weapon tests now include the Harpoon rifle.

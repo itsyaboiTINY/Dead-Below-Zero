@@ -15,6 +15,11 @@ var rules=Session.LEVELS[Session.difficulty]
 var points := 0
 var score:=0
 var kills:=0
+const DROP_SECONDS = 10.0
+var drop_time := 0.0
+var drop_pos := Vector3.ZERO
+var kills_to_drop := 5
+var drop_rng := RandomNumberGenerator.new()
 var elapsed:=0.
 var recorded=false
 var camera := Camera3D.new()
@@ -114,6 +119,16 @@ func simulate(dt,bounds):
 		if z.hp<=0:
 			remove_enemy(z,false)
 
+func tick_drop(dt):
+	if drop_time <= 0: return
+	drop_time = maxf(0,drop_time-dt)
+	if drop_time > 0 and player.position.distance_squared_to(drop_pos) <= 1.0:
+		drop_time = 0
+		player.minigun_time = Gun.MINIGUN_SECONDS
+		player.minigun.cooldown = 0
+		sound.play("power")
+		message("MINIGUN   /   Hold fire")
+
 func remove_enemy(enemy,credit):
 	if credit:
 		var reward = enemy.spec.reward
@@ -122,6 +137,12 @@ func remove_enemy(enemy,credit):
 		points += reward
 		score += reward
 		kills += 1
+		if drop_time <= 0 and player.minigun_time <= 0:
+			kills_to_drop -= 1
+			if kills_to_drop == 0:
+				drop_pos = enemy.position
+				drop_time = DROP_SECONDS
+				kills_to_drop = drop_rng.randi_range(15,25)
 		if enemy.boss:
 			message(enemy.kind+" defeated   +"+str(reward))
 			boss = null

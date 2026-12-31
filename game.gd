@@ -99,6 +99,7 @@ func _physics_process(dt):
 	var previous = player.position
 	player.step(dt,move,target,bounds,Input.is_key_pressed(KEY_SHIFT) or Input.is_action_pressed("pad_sprint"))
 	player.position = arena.constrain(previous,player.position)
+	tick_drop(dt)
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_action_pressed("pad_fire"):
 		shoot()
 	var old_round = waves.wave
@@ -118,10 +119,11 @@ func _physics_process(dt):
 		options.open("over")
 
 func shoot():
-	if not player.weapon.fire():
-		if player.weapon.rounds==0 and player.weapon.remaining<=0: sound.play("empty")
+	var gun = player.firing_weapon
+	if not gun.fire():
+		if gun.rounds==0 and gun.remaining<=0: sound.play("empty")
 		return
-	var stats = player.weapon.stats
+	var stats = gun.stats
 	var origin = player.position+Vector3.UP
 	player.visual.fire()
 	effects.blast(origin,player.aim,stats)

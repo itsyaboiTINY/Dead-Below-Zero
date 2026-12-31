@@ -95,21 +95,33 @@ func setup(owner_actor,id):
 		equip=0.
 	return chest
 
+var rotor
+
 func update_gun():
-	var w=actor.weapon
+	var w=actor.firing_weapon
 	var next=w.title+str(w.tier)
 	if key==next: return
 	if gun:
 		gun.queue_free()
 		audio.play("switch",-11)
 	key=next
-	model=MODELS[w.title]
+	model="LMG" if w==actor.minigun else MODELS[w.title]
 	gun=part("res://maps/arms.glb",model)
 	body.add_child(gun)
 	bolt=gun.get_node(model+"_Bolt")
 	mag=gun.get_node(model+"_Mag")
 	gun.get_node(model+"_Core").material_override=shade(w.stats.color)
 	tip=.46+LENGTHS[model]
+	rotor=null
+	if w==actor.minigun:
+		rotor=Node3D.new()
+		gun.add_child(rotor)
+		rotor.position.z=-1.14
+		for i in 6:
+			var offset=Vector3(.11,0,0).rotated(Vector3.FORWARD,i*TAU/6)
+			actor.box(rotor,offset,Vector3(.065,.065,.83),"475569")
+			actor.box(rotor,offset+Vector3.FORWARD*.38,Vector3(.07,.07,.06),w.stats.color,false)
+		tip=.46+1.55
 	gun.position=Vector3(0,.93,-.46)
 	equip=.24
 
@@ -119,7 +131,8 @@ func fire():
 
 func animate_weapon(dt):
 	update_gun()
-	var w=actor.weapon
+	var w=actor.firing_weapon
+	if rotor: rotor.rotate_z(dt*recoil*24.)
 	var load_time=clampf(w.remaining/w.stats.reload,0,1)
 	var reload_arc=sin(PI*load_time)
 	equip=maxf(0,equip-dt)

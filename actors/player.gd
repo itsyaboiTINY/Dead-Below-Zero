@@ -3,6 +3,10 @@ const Gun = preload("res://weapons/arsenal.gd")
 const Catalog = preload("res://perks/catalog.gd")
 var inventory = [Gun.new()]
 var slot := 0
+var minigun = Gun.minigun()
+var minigun_time := 0.0
+var firing_weapon:
+	get: return minigun if minigun_time > 0 else weapon
 var weapon:
 	get: return inventory[slot]
 	set(value): inventory[slot] = value
@@ -55,6 +59,9 @@ func add_perk(item):
 	return true
 
 func step(dt, movement, target, bounds, sprint=false):
+	if minigun_time > 0:
+		minigun_time = maxf(0,minigun_time-dt)
+		minigun.tick(dt)
 	for gun in inventory:
 		gun.tick(dt)
 	immunity -= dt

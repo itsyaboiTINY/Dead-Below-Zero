@@ -8,6 +8,8 @@ Dead Below Zero is a single-player, top-down survival shooter set on a frozen in
 
 ## v0.2 in development
 
+Run over the gold Minigun marker within 10 seconds of your fifth kill. Hold fire for up to 12 seconds without using ammo. Your selected weapon returns automatically.
+
 The Harpoon rifle costs 1,250 points at the northwest rack in Maintenance Bay. Line up two enemies to hit both with one shot. It can also appear in the Mystery cache.
 
 ## Play the public v0.1 alpha

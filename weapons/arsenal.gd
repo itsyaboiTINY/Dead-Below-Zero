@@ -1,5 +1,14 @@
 extends RefCounted
 
+const MINIGUN_SECONDS = 12.0
+
+# Temporary gear stays outside the Mystery pool.
+static func minigun():
+	var gun = new("LMG")
+	gun.title = "Minigun"
+	gun.stats.merge({damage=95,interval=.05,spread=.042,kick=.045,color="ffae39",unlimited=true},true)
+	return gun
+
 const STATS = {
 	"Harpoon rifle": {mag=5, stock=40, damage=160, interval=.65, reload=2., pellets=1, spread=0., reach=38., kick=.16, pitch=.72, price=1250, pierce=true},
 	"Pistol": {mag=12, stock=72, damage=35, interval=.24, reload=1.1, pellets=1, spread=0., reach=34., kick=.055, pitch=1.3, price=0},
@@ -71,7 +80,8 @@ func tick(dt):
 func fire():
 	if remaining > 0 or cooldown > 0 or rounds == 0:
 		return false
-	rounds -= 1
+	if not stats.get("unlimited",false):
+		rounds -= 1
 	cooldown = stats.interval
 	if rounds == 0:
 		reload_mag()

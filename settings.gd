@@ -140,7 +140,7 @@ func open(next):
 				text("Original characters, weapons and industrial scenery",292,259)
 				text("Created with Blender 5.3 and procedural Python tools",292,292,17,MUTED)
 				text("Original music and sound design",292,351)
-				text("Synthesized with Python and NumPy",292,384,17,MUTED)
+				text("Cold Start / OpenAI Sound     Other audio / Python and NumPy",292,384,17,MUTED)
 				text("Powered by Godot Engine 4.4.1",292,445)
 				text("See Godot-licenses.txt and ASSET-LICENSES.md for notices.",292,478,16,MUTED)
 		if page not in ["over","pause"]: action("BACK",292,598,696,back)

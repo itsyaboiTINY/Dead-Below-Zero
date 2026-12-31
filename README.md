@@ -8,6 +8,8 @@ Dead Below Zero is a single-player, top-down survival shooter set on a frozen in
 
 ## v0.2 in development
 
+Runs feature Cold Start, an original instrumental nu metal loop. Adjust its level in Settings with the Music slider.
+
 Find the green cross just right of the free pistol rack on the south edge. Walk over it to recover up to 35 HP once per round.
 
 Run over the gold Minigun marker within 10 seconds of your fifth kill. Hold fire for up to 12 seconds without using ammo. Your selected weapon returns automatically.

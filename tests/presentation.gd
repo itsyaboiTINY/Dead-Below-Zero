@@ -10,6 +10,11 @@ func run():
 	g.set_physics_process(false)
 	var p=g.player
 	var sound=g.sound
+	assert(sound.music.bus=="Music" and sound.music.stream==sound.samples.music)
+	assert(sound.samples.music.resource_path=="res://audio/cold_start.wav")
+	assert(sound.samples.music.loop_mode==AudioStreamWAV.LOOP_FORWARD)
+	assert(sound.samples.music.loop_end==4608000 and is_equal_approx(sound.samples.music.get_length(),96.0))
+	print("PASS Cold Start gameplay music and full-length loop")
 	assert(sound.samples.size()==23)
 	for id in sound.samples:
 		assert(sound.samples[id]!=null and sound.samples[id].get_length()>.025)

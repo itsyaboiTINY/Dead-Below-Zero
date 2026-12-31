@@ -25,6 +25,7 @@ func _notification(what):
 	if what==NOTIFICATION_WM_CLOSE_REQUEST: finish()
 
 func _ready():
+	sound.music_path="res://audio/cold_start.wav"
 	add_child(sound)
 	rules=Session.LEVELS[Session.difficulty]
 	waves.spawn_delay=rules.delay
@@ -116,6 +117,7 @@ func _physics_process(dt):
 		message("Second Chance   /   Revived")
 	ended = player.hp <= 0
 	if ended:
+		sound.music.stop()
 		sound.play("death")
 		finish()
 		options.open("over")

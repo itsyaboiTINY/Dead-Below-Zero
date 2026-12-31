@@ -16,6 +16,8 @@ Physical controller compatibility is still being tested.
 
 Open Settings to adjust graphics, four audio levels and both stick dead zones. Use Back to save. Pause to restart or return to the main menu.
 
+Cold Start plays during runs. The Music slider controls both the run soundtrack and the original menu music.
+
 Open the west gate to activate power. The east yard contains The Overclocker. The free pistol rack is on the south edge.
 
 Walk over the green cross just right of the pistol rack to restore up to 35 HP for free. The health pack stays put if you're at full health and restocks each round.

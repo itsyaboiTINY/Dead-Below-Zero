@@ -6,7 +6,11 @@ Dead Below Zero is a single-player, top-down survival shooter set on a frozen in
 
 ![An earlier gameplay capture showing the starting yard and weapon racks](source/yard-small.png)
 
-## Play the alpha
+## v0.2 in development
+
+The Harpoon rifle costs 1,250 points at the northwest rack in Maintenance Bay. Line up two enemies to hit both with one shot. It can also appear in the Mystery cache.
+
+## Play the public v0.1 alpha
 
 1. Open [GitHub Releases](https://github.com/itsyaboiTINY/Dead-Below-Zero/releases) and find the v0.1 pre-release. Choose **DeadBelowZero-v0.1-Windows-x64.zip** under Assets. The source archives require the editor.
 2. Compare `Get-FileHash .\DeadBelowZero-v0.1-Windows-x64.zip -Algorithm SHA256` with the attached checksum. Extract all files to a writable folder.

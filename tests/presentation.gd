@@ -54,5 +54,5 @@ func run():
 	p.hp=0
 	p.visual.animate(.7)
 	assert(p.visual.body.rotation.x< -1.4)
-	print("PASS rig instances, locomotion, hit and death poses, 5 weapons, reload, tiers, 23 audio sources, bus volume, presets and settings")
+	print("PASS rig instances, locomotion, hit and death poses, all weapons, reload, tiers, 23 audio sources, bus volume, presets and settings")
 	quit()

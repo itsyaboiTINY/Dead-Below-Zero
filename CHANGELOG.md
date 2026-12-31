@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2 (unreleased)
+
+- Added the Harpoon rifle to the northwest rack in Maintenance Bay for 1,250 points and to the Mystery cache. It uses the existing rifle model and supports all three Overclocker tiers.
+- Each shot deals 160 base damage to each of the first two enemies in line. Cover blocks penetration. The rifle holds five rounds with 40 in reserve and takes two seconds to reload.
+- Added regression checks for single-target pistol shots, piercing target order, kill rewards and cover. Existing weapon tests now include the Harpoon rifle.
+- Kept v0.1 records and settings formats, the active enemy cap and the audio pool unchanged.
+
 ## v0.1 — Initial public alpha
 
 The previous internal build identifier was `0.142069`. This entry describes the first public feature set.

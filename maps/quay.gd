@@ -139,6 +139,7 @@ func build_yard():
 	station("SMG",-6,-7.8,500)
 	station("Pump shotgun",6,-7.8,700)
 	station("Assault rifle",-14.8,-3,950,-1)
+	station("Harpoon rifle",-14.8,-7, Gun.STATS["Harpoon rifle"].price,-1)
 	station("LMG",14.8,-3,1450,1)
 	station("Ammo",5,7.8,150)
 	station("Mystery",-5,7.8,650)

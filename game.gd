@@ -139,12 +139,24 @@ func shoot():
 				var edge = bounds[1][axis]+.5 if dir[axis]>0 else bounds[0][axis]-.5
 				distance = minf(distance,(edge-origin[axis])/dir[axis])
 		distance = arena.ray_limit(origin,dir,distance)
+		var pierce = stats.get("pierce",false)
+		var second = null
+		var second_distance = distance
 		for enemy in pack:
 			var offset = enemy.position-player.position
 			var along = offset.dot(dir)
-			if along > 0 and along < distance and offset.cross(dir).length() <= .56*enemy.spec.size:
-				distance = along
-				nearest = enemy
+			if along > 0 and along < second_distance and offset.cross(dir).length() <= .56*enemy.spec.size:
+				if along < distance:
+					second = nearest if pierce else null
+					second_distance = distance if pierce else along
+					distance = along
+					nearest = enemy
+				else:
+					second = enemy
+					second_distance = along
+		if second:
+			hits[second] = hits.get(second,0)+stats.damage
+			distance = second_distance
 		effects.trace(origin,dir,distance,stats.color)
 		if nearest:
 			hits[nearest] = hits.get(nearest,0)+stats.damage

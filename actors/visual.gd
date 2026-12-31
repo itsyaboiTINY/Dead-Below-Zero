@@ -1,5 +1,5 @@
 extends Node3D
-const MODELS = {"Pistol":"Pistol","SMG":"SMG","Assault rifle":"Rifle","Pump shotgun":"Pump","LMG":"LMG"}
+const MODELS = {"Pistol":"Pistol","SMG":"SMG","Assault rifle":"Rifle","Harpoon rifle":"Rifle","Pump shotgun":"Pump","LMG":"LMG"}
 const LENGTHS = {"Pistol":.85,"SMG":1.06,"Pump":1.32,"Rifle":1.26,"LMG":1.35}
 static var templates = {}
 static var blob_mesh

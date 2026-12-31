@@ -1,4 +1,4 @@
-Dead Below Zero v0.1 | Public Alpha | Windows x64
+Dead Below Zero v0.2 | Development build | Windows x64
 
 Extract the entire ZIP. Run DeadBelowZero.exe, choose difficulty and select Play.
 No Godot installation or account required. This build is unsigned. Scores are local.
@@ -17,6 +17,8 @@ Physical controller compatibility is still being tested.
 Open Settings to adjust graphics, four audio levels and both stick dead zones. Use Back to save. Pause to restart or return to the main menu.
 
 Open the west gate to activate power. The east yard contains The Overclocker. The free pistol rack is on the south edge.
+
+Look for the Harpoon rifle in the northwest corner of Maintenance Bay (1,250 points) or try the Mystery cache. Each of its five shots can hit two enemies in line. Concrete barriers stop the shot.
 
 High Scores ranks the ten best local runs by points earned before purchases. Cleared rounds exclude the unfinished round. Runs are recorded after the first round starts, on death, restart, return to menu or normal window close. Paused time is excluded.
 

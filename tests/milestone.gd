@@ -41,6 +41,33 @@ func open():
 func run():
 	seed(730)
 	await fresh()
+	open()
+	p.position=Vector3.ZERO
+	p.aim=Vector3.RIGHT
+	var back_target=g.spawn(Vector3(4,0,0))
+	var first_target=g.spawn(Vector3(2,0,0))
+	g.shoot()
+	assert(first_target.hp==25 and back_target.hp==60)
+	await fresh()
+	open()
+	buy("Harpoon rifle")
+	assert(p.weapon.title=="Harpoon rifle")
+	p.position=Vector3.ZERO
+	p.aim=Vector3.RIGHT
+	var far=g.spawn(Vector3(6,0,0))
+	var mid=g.spawn(Vector3(4,0,0))
+	var near=g.spawn(Vector3(2,0,0))
+	var balance=g.points
+	g.shoot()
+	assert(near.hp==0 and mid.hp==0 and far.hp==60 and g.points==balance+200)
+	p.weapon.tick(1.)
+	p.position=Vector3(6,0,3.6)
+	var front=g.spawn(Vector3(7,0,3.6))
+	var behind=g.spawn(Vector3(12,0,3.6))
+	g.shoot()
+	assert(front.hp==0 and behind.hp==60)
+	print("PASS Harpoon rifle nearest pair, rewards and cover")
+	await fresh()
 	buy("Gate",-1)
 	buy("Gate",1)
 	var points = g.points

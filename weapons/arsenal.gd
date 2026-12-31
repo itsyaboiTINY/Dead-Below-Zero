@@ -1,6 +1,7 @@
 extends RefCounted
 
 const STATS = {
+	"Harpoon rifle": {mag=5, stock=40, damage=160, interval=.65, reload=2., pellets=1, spread=0., reach=38., kick=.16, pitch=.72, price=1250, pierce=true},
 	"Pistol": {mag=12, stock=72, damage=35, interval=.24, reload=1.1, pellets=1, spread=0., reach=34., kick=.055, pitch=1.3, price=0},
 	"SMG": {mag=32, stock=160, damage=26, interval=.073, reload=1.35, pellets=1, spread=.032, reach=21., kick=.034, pitch=1.7, price=500},
 	"Pump shotgun": {mag=6, stock=42, damage=34, interval=.73, reload=2.1, pellets=8, spread=.21, reach=12., kick=.18, pitch=.65, price=700},

@@ -6,7 +6,10 @@
 
 - Added a free health pack just right of the south pistol rack. Walk over the green cross to restore up to 35 HP. It stays available at full health and restocks each round without stacking.
 
-- The fifth kill drops a Minigun. Run over the gold marker within 10 seconds for 12 seconds of unlimited fire. The next drop takes 15–25 kills after the pickup or effect expires.
+- The fifth kill drops a Minigun. Run over the gold marker within 10 seconds for 12 seconds of unlimited fire. Drops alternate with Insta-Kill. After the pickup or effect expires, earn 10 kills for Insta-Kill or 15–25 for the next Minigun.
+- Pink Insta-Kill pickups last 10 seconds on the ground. Collect one for 15 seconds of lethal hits against regular enemies. Bosses take normal damage.
+- Board the free cargo loader between the north weapon racks from round two with E or controller A. It returns three rounds after boarding. Keep firing your weapons while the loader absorbs half of incoming damage, rounded down, up to 60 points. It shuts down when depleted or after 20 seconds.
+- The loader moves 15% slower and replaces sprint with a hydraulic slam. Hold Shift or left stick click to deal 120 damage within 3.25 units every three seconds. Cover blocks the slam. The HUD tracks battery, armor and cooldown.
 - Added rotating barrels, a pickup countdown and a HUD timer. The Minigun uses neither weapon slot and leaves regular ammo intact. Pausing freezes both timers.
 
 - Added the Harpoon rifle to the northwest rack in Maintenance Bay for 1,250 points and to the Mystery cache. It uses the existing rifle model and supports all three Overclocker tiers.

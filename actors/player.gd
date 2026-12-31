@@ -5,6 +5,15 @@ var inventory = [Gun.new()]
 var slot := 0
 var minigun = Gun.minigun()
 var minigun_time := 0.0
+var insta_time := 0.0
+var loader_time := 0.0
+var plating := 0
+var slam_cooldown := 0.0
+
+func board_loader():
+	loader_time = Gun.LOADER.duration
+	plating = Gun.LOADER.armor
+	slam_cooldown = 0
 var firing_weapon:
 	get: return minigun if minigun_time > 0 else weapon
 var weapon:
@@ -59,13 +68,19 @@ func add_perk(item):
 	return true
 
 func step(dt, movement, target, bounds, sprint=false):
+	insta_time = maxf(0,insta_time-dt)
+	if loader_time > 0:
+		loader_time = maxf(0,loader_time-dt)
+		slam_cooldown = maxf(0,slam_cooldown-dt)
+		if loader_time == 0: plating = 0
 	if minigun_time > 0:
 		minigun_time = maxf(0,minigun_time-dt)
 		minigun.tick(dt)
 	for gun in inventory:
 		gun.tick(dt)
 	immunity -= dt
-	position += movement.limit_length() * speed * dt * (1.55 if sprint else 1.0)
+	var pace = Gun.LOADER.pace if loader_time > 0 else (1.55 if sprint else 1.0)
+	position += movement.limit_length() * speed * dt * pace
 	position = position.clamp(bounds[0],bounds[1])
 	target.y = 0
 	if position.distance_to(target) > .01:
@@ -82,6 +97,11 @@ func use_health_pack():
 
 func bite(amount):
 	if immunity <= 0:
+		if plating > 0:
+			var absorbed = mini(plating,floori(amount*Gun.LOADER.absorb))
+			plating -= absorbed
+			amount -= absorbed
+			if plating == 0: loader_time = 0
 		hurt(amount)
 		immunity = .65
 		if hp == 0 and "Second Chance" in perks:

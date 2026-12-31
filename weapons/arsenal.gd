@@ -1,6 +1,10 @@
 extends RefCounted
 
 const MINIGUN_SECONDS = 12.0
+const INSTA_SECONDS = 15.0
+const INSTA_KILLS_REQUIRED = 10
+const LOADER = {first_round=2,return_rounds=3,duration=20.,armor=60,absorb=.5,pace=.85,
+	slam_radius=3.25,slam_damage=120,slam_interval=3.}
 
 # Temporary gear stays outside the Mystery pool.
 static func minigun():

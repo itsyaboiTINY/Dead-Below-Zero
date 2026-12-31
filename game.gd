@@ -71,6 +71,12 @@ func _input(event):
 				message("Damage numbers " + ("ON" if effects.show_damage else "OFF"))
 
 func interact():
+	if at_loader():
+		player.board_loader()
+		loader_round = waves.wave+Gun.LOADER.return_rounds
+		sound.play("power")
+		message("LOADER   /   Sprint to slam")
+		return
 	var paid=points
 	var before=arena.powered
 	var current=player.weapon
@@ -101,6 +107,8 @@ func _physics_process(dt):
 	player.step(dt,move,target,bounds,Input.is_key_pressed(KEY_SHIFT) or Input.is_action_pressed("pad_sprint"))
 	player.position = arena.constrain(previous,player.position)
 	tick_drop(dt)
+	if player.loader_time > 0 and player.slam_cooldown <= 0 and (Input.is_key_pressed(KEY_SHIFT) or Input.is_action_pressed("pad_sprint")):
+		slam()
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_action_pressed("pad_fire"):
 		shoot()
 	var old_round = waves.wave
@@ -121,6 +129,27 @@ func _physics_process(dt):
 		sound.play("death")
 		finish()
 		options.open("over")
+
+func slam():
+	if player.loader_time <= 0 or player.slam_cooldown > 0: return
+	player.slam_cooldown = Gun.LOADER.slam_interval
+	var radius = Gun.LOADER.slam_radius
+	sound.play("pump",-7,.7)
+	effects.shake = -player.aim*.17
+	effects.slam_ring(player.position,radius)
+	for enemy in pack.duplicate():
+		if player.position.distance_squared_to(enemy.position) <= radius*radius and clear_path(player.position,enemy.position):
+			strike(enemy,Gun.LOADER.slam_damage,player.position.direction_to(enemy.position))
+
+func strike(enemy,damage,direction):
+	if player.insta_time > 0 and not enemy.boss:
+		damage = enemy.hp
+	effects.impact(enemy.position+Vector3.UP,damage)
+	if "Frost Rounds" in player.perks:
+		enemy.slow = Catalog.LIST["Frost Rounds"].duration
+	enemy.hit(damage,direction)
+	if enemy.hp == 0:
+		remove_enemy(enemy,true)
 
 func shoot():
 	var gun = player.firing_weapon
@@ -168,12 +197,7 @@ func shoot():
 			hits[nearest] = hits.get(nearest,0)+stats.damage
 	if not hits.is_empty(): sound.play("hit",-11)
 	for enemy in hits:
-		effects.impact(enemy.position+Vector3.UP,hits[enemy])
-		if "Frost Rounds" in player.perks:
-			enemy.slow = Catalog.LIST["Frost Rounds"].duration
-		enemy.hit(hits[enemy],player.aim)
-		if enemy.hp == 0:
-			remove_enemy(enemy,true)
+		strike(enemy,hits[enemy],player.aim)
 
 func aim_point(mouse):
 	var center = camera.unproject_position(Vector3.UP)

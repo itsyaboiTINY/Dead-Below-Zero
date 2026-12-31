@@ -19,6 +19,15 @@ const DROP_SECONDS = 10.0
 var drop_time := 0.0
 var drop_pos := Vector3.ZERO
 var kills_to_drop := 5
+var insta_drop := false
+var next_insta := false
+var loader_round = Gun.LOADER.first_round
+
+func loader_ready():
+	return waves.wave >= loader_round and player.loader_time <= 0
+
+func at_loader():
+	return loader_ready() and player.position.distance_squared_to(arena.LOADER_POS) <= 3.24
 var drop_rng := RandomNumberGenerator.new()
 var health_pack_ready := true
 var elapsed:=0.
@@ -131,10 +140,14 @@ func tick_drop(dt):
 	drop_time = maxf(0,drop_time-dt)
 	if drop_time > 0 and player.position.distance_squared_to(drop_pos) <= 1.0:
 		drop_time = 0
-		player.minigun_time = Gun.MINIGUN_SECONDS
-		player.minigun.cooldown = 0
+		if insta_drop:
+			player.insta_time = Gun.INSTA_SECONDS
+			message("INSTA-KILL   /   Bosses resist")
+		else:
+			player.minigun_time = Gun.MINIGUN_SECONDS
+			player.minigun.cooldown = 0
+			message("MINIGUN   /   Hold fire")
 		sound.play("power")
-		message("MINIGUN   /   Hold fire")
 
 func remove_enemy(enemy,credit):
 	if credit:
@@ -144,12 +157,14 @@ func remove_enemy(enemy,credit):
 		points += reward
 		score += reward
 		kills += 1
-		if drop_time <= 0 and player.minigun_time <= 0:
+		if drop_time <= 0 and player.minigun_time <= 0 and player.insta_time <= 0:
 			kills_to_drop -= 1
 			if kills_to_drop == 0:
 				drop_pos = enemy.position
 				drop_time = DROP_SECONDS
-				kills_to_drop = drop_rng.randi_range(15,25)
+				insta_drop = next_insta
+				next_insta = not insta_drop
+				kills_to_drop = drop_rng.randi_range(15,25) if insta_drop else Gun.INSTA_KILLS_REQUIRED
 		if enemy.boss:
 			message(enemy.kind+" defeated   +"+str(reward))
 			boss = null

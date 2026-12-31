@@ -24,7 +24,11 @@ Walk over the green cross just right of the pistol rack to restore up to 35 HP f
 
 Look for the Harpoon rifle in the northwest corner of Maintenance Bay (1,250 points) or try the Mystery cache. Each of its five shots can hit two enemies in line. Concrete barriers stop the shot.
 
-Your fifth kill drops a Minigun. Run over the gold marker within 10 seconds, then hold fire for 12 seconds of unlimited ammo. Your selected weapon returns automatically. Watch for more drops after another 15 to 25 kills once the effect ends or the pickup expires.
+Your fifth kill drops a Minigun. Run over the gold marker within 10 seconds, then hold fire for 12 seconds of unlimited ammo. Your selected weapon returns automatically.
+
+Look for a pink Insta-Kill marker after 10 more kills. Run over it within 10 seconds to kill regular enemies in one hit for 15 seconds. Bosses take normal damage. The next Minigun takes 15 to 25 kills. Kills count toward the next drop once the previous pickup or effect expires.
+
+From round two, press E or controller A between the north weapon racks to board the free cargo loader. You can still shoot. Hold Shift or left stick click to slam enemies nearby every three seconds. You move 15% slower and cannot sprint. The loader absorbs half of incoming damage until its 60 armor runs out or 20 seconds pass. It returns three rounds after boarding.
 
 High Scores ranks the ten best local runs by points earned before purchases. Cleared rounds exclude the unfinished round. Runs are recorded after the first round starts, on death, restart, return to menu or normal window close. Paused time is excluded.
 

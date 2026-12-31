@@ -121,6 +121,7 @@ func bounds():
 		Vector3(15.1 if gates[1].open else 8.4,0,8.1)]
 
 const HEALTH_PACK_POS = Vector3(2.5,0,6.3)
+const LOADER_POS = Vector3(0,0,-7.2)
 
 func build_yard():
 	for side in [-1,1]:

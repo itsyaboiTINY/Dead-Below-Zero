@@ -38,7 +38,70 @@ func open():
 	buy("Gate",1)
 	buy("Power")
 
+func test_pickups():
+	await fresh()
+	for i in 5:
+		g.strike(g.spawn(Vector3.RIGHT*2),100,Vector3.RIGHT)
+	assert(not g.insta_drop and g.drop_time>0)
+	g.tick_drop(g.DROP_SECONDS)
+	for i in 10:
+		g.strike(g.spawn(Vector3.RIGHT*2),100,Vector3.RIGHT)
+	assert(g.insta_drop and g.drop_time>0 and g.kills_to_drop in range(15,26))
+	p.position=g.drop_pos
+	g.tick_drop(.01)
+	assert(p.insta_time==15 and p.minigun_time==0)
+	p.position=Vector3.ZERO
+	p.aim=Vector3.RIGHT
+	var armored=g.spawn(Vector3.RIGHT*2,"Armored")
+	var captain=g.spawn(Vector3.RIGHT*4,"The Captain")
+	p.step(14.9,Vector3.ZERO,Vector3.RIGHT,a.bounds())
+	g.shoot()
+	assert(armored.hp==0 and g.kills==16)
+	p.weapon.tick(.3)
+	g.shoot()
+	assert(captain.hp==captain.max_hp-35)
+	p.step(.11,Vector3.ZERO,Vector3.RIGHT,a.bounds())
+	assert(p.insta_time==0)
+	armored=g.spawn(Vector3.RIGHT*2,"Armored")
+	p.weapon.tick(.3)
+	g.shoot()
+	assert(armored.hp==140)
+	print("PASS alternating drops, 15s Insta-Kill, boss resistance and expiry")
+	await fresh()
+	open()
+	p.position=a.LOADER_POS
+	g.interact()
+	assert(p.loader_time==0)
+	g.waves.wave=2
+	p.visual.animate(.01)
+	assert(p.visual.loader.visible)
+	var gun=p.weapon
+	g.interact()
+	p.visual.animate(.01)
+	assert(p.loader_time==20 and p.plating==60 and p.weapon==gun)
+	p.bite(30)
+	assert(p.hp==85 and p.plating==45)
+	p.position=Vector3(7.5,0,3.6)
+	var blocked=g.spawn(Vector3(10.5,0,3.6))
+	var close=g.spawn(Vector3(6,0,3.6),"Armored")
+	var distant=g.spawn(Vector3(3,0,3.6))
+	g.slam()
+	g.slam()
+	assert(close.hp==55 and blocked.hp==blocked.max_hp and distant.hp==distant.max_hp)
+	p.step(3.,Vector3.ZERO,Vector3.RIGHT,a.bounds())
+	g.slam()
+	assert(close.hp==0)
+	p.bite(100)
+	assert(p.hp==30 and p.plating==0 and p.loader_time==0 and not g.loader_ready())
+	g.waves.wave=5
+	p.position=a.LOADER_POS
+	g.interact()
+	p.step(20.,Vector3.ZERO,Vector3.RIGHT,a.bounds())
+	assert(p.plating==0 and p.loader_time==0 and p.weapon==gun)
+	print("PASS loader boarding, armor overflow, slam cover, range, cooldown and return")
+
 func run():
+	await test_pickups()
 	seed(730)
 	await fresh()
 	open()

@@ -1,4 +1,4 @@
-Dead Below Zero v0.2 | Development build | Windows x64
+Dead Below Zero v0.2 | Public Alpha | Windows x64
 
 Extract the entire ZIP. Run DeadBelowZero.exe, choose difficulty and select Play.
 No Godot installation or account required. This build is unsigned. Scores are local.

@@ -1,12 +1,12 @@
 # Dead Below Zero
 
-![Version](https://img.shields.io/badge/version-0.1-157a92) ![Status](https://img.shields.io/badge/status-public%20alpha-orange) ![Engine](https://img.shields.io/badge/Godot-4.4.1-478cbf) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+![Version](https://img.shields.io/badge/version-0.2-157a92) ![Status](https://img.shields.io/badge/status-public%20alpha-orange) ![Engine](https://img.shields.io/badge/Godot-4.4.1-478cbf) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Dead Below Zero is a single-player, top-down survival shooter set on a frozen industrial dock. Fight through waves of zombies and decide how much of each round’s earnings to spend on firepower, perks or access to new areas. Purchases leave your high score intact.
 
 ![An earlier gameplay capture showing the starting yard and weapon racks](source/yard-small.png)
 
-## v0.2 in development
+## New in v0.2
 
 Runs feature Cold Start, an original instrumental nu metal loop. Adjust its level in Settings with the Music slider.
 
@@ -20,10 +20,10 @@ From round two, board the cargo loader between the north weapon racks with E or 
 
 The Harpoon rifle costs 1,250 points at the northwest rack in Maintenance Bay. Line up two enemies to hit both with one shot. It can also appear in the Mystery cache.
 
-## Play the public v0.1 alpha
+## Play the public v0.2 alpha
 
-1. Open [GitHub Releases](https://github.com/itsyaboiTINY/Dead-Below-Zero/releases) and find the v0.1 pre-release. Choose **DeadBelowZero-v0.1-Windows-x64.zip** under Assets. The source archives require the editor.
-2. Compare `Get-FileHash .\DeadBelowZero-v0.1-Windows-x64.zip -Algorithm SHA256` with the attached checksum. Extract all files to a writable folder.
+1. Open [GitHub Releases](https://github.com/itsyaboiTINY/Dead-Below-Zero/releases/tag/v0.2) and find the v0.2 pre-release. Choose **DeadBelowZero-v0.2-Windows-x64.zip** under Assets. The source archives require the editor.
+2. Compare `Get-FileHash .\DeadBelowZero-v0.2-Windows-x64.zip -Algorithm SHA256` with the attached checksum. Extract all files to a writable folder.
 3. Run **DeadBelowZero.exe**. Choose Casual, Normal or Hardcore and select Play. The game runs offline without Godot installed.
 
 **System requirements** — 64-bit Windows, graphics drivers compatible with Godot’s OpenGL Compatibility renderer, and a keyboard and mouse or Xbox-compatible controller. Minimum CPU, RAM and GPU models have not been established.

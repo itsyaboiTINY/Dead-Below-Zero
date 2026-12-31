@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.2 (unreleased)
+## v0.2 - Public alpha
 
 - Added Cold Start, a 96-second instrumental nu metal loop for runs. It uses the Music slider and stops on death. The menu keeps its original music.
 

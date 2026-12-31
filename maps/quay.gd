@@ -120,6 +120,8 @@ func bounds():
 	return [Vector3(-15.1 if gates[-1].open else -8.4,0,-8.1),
 		Vector3(15.1 if gates[1].open else 8.4,0,8.1)]
 
+const HEALTH_PACK_POS = Vector3(2.5,0,6.3)
+
 func build_yard():
 	for side in [-1,1]:
 		var barrier = Node3D.new()

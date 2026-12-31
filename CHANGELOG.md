@@ -2,6 +2,8 @@
 
 ## v0.2 (unreleased)
 
+- Added a free health pack just right of the south pistol rack. Walk over the green cross to restore up to 35 HP. It stays available at full health and restocks each round without stacking.
+
 - The fifth kill drops a Minigun. Run over the gold marker within 10 seconds for 12 seconds of unlimited fire. The next drop takes 15–25 kills after the pickup or effect expires.
 - Added rotating barrels, a pickup countdown and a HUD timer. The Minigun uses neither weapon slot and leaves regular ammo intact. Pausing freezes both timers.
 

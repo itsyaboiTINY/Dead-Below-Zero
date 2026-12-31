@@ -20,6 +20,7 @@ var drop_time := 0.0
 var drop_pos := Vector3.ZERO
 var kills_to_drop := 5
 var drop_rng := RandomNumberGenerator.new()
+var health_pack_ready := true
 var elapsed:=0.
 var recorded=false
 var camera := Camera3D.new()
@@ -120,6 +121,12 @@ func simulate(dt,bounds):
 			remove_enemy(z,false)
 
 func tick_drop(dt):
+	if health_pack_ready and player.position.distance_squared_to(arena.HEALTH_PACK_POS) <= 1.0:
+		var restored = player.use_health_pack()
+		if restored > 0:
+			health_pack_ready = false
+			sound.play("buy")
+			message("Health pack   +%d HP" % restored)
 	if drop_time <= 0: return
 	drop_time = maxf(0,drop_time-dt)
 	if drop_time > 0 and player.position.distance_squared_to(drop_pos) <= 1.0:

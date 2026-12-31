@@ -144,6 +144,13 @@ func _draw():
 	var waves = game.waves
 	var cam = game.camera
 	world_labels(game,cam)
+	if game.health_pack_ready and not game.ended:
+		var pack_pos = cam.unproject_position(game.arena.HEALTH_PACK_POS)
+		var green = Color("70ffac")
+		slab(pack_pos.x-18,pack_pos.y-15,36,30,DARK,5)
+		stripe(pack_pos.x-11,pack_pos.y-3,22,6,green)
+		stripe(pack_pos.x-3,pack_pos.y-11,6,22,green)
+		badge(pack_pos+Vector2(0,-32),"HEALTH  +%d" % p.PACK_HEAL,green,13)
 	if game.drop_time > 0 and not game.ended:
 		var pos = cam.unproject_position(game.drop_pos)
 		var tint = ALERT if game.drop_time < 3 else GOLD

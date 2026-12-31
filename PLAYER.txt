@@ -18,6 +18,8 @@ Open Settings to adjust graphics, four audio levels and both stick dead zones. U
 
 Open the west gate to activate power. The east yard contains The Overclocker. The free pistol rack is on the south edge.
 
+Walk over the green cross just right of the pistol rack to restore up to 35 HP for free. The health pack stays put if you're at full health and restocks each round.
+
 Look for the Harpoon rifle in the northwest corner of Maintenance Bay (1,250 points) or try the Mystery cache. Each of its five shots can hit two enemies in line. Concrete barriers stop the shot.
 
 Your fifth kill drops a Minigun. Run over the gold marker within 10 seconds, then hold fire for 12 seconds of unlimited ammo. Your selected weapon returns automatically. Watch for more drops after another 15 to 25 kills once the effect ends or the pickup expires.

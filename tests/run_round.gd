@@ -44,6 +44,14 @@ func run():
 	game.tick_drop(game.DROP_SECONDS)
 	assert(game.drop_time == 0 and p.minigun_time == 0)
 	print("PASS first drop, pickup, sustained fire, inventory restoration and expiry")
+	p.position = game.arena.HEALTH_PACK_POS
+	game.tick_drop(dt)
+	assert(game.health_pack_ready and p.hp == p.max_hp)
+	p.hp = 40
+	game.tick_drop(dt)
+	game.tick_drop(dt)
+	assert(p.hp == 75 and not game.health_pack_ready and game.points == 500)
+	p.position = original_pos
 	for frame in 50:
 		p.step(dt,Vector3.RIGHT,Vector3.RIGHT*10,game.arena.bounds(),true)
 		game._physics_process(dt)
@@ -55,6 +63,12 @@ func run():
 	for frame in 10:
 		game._physics_process(dt)
 	assert(game.waves.wave == 2 and game.pack.size() == 1 and game.waves.pending == 6)
+	assert(game.health_pack_ready and p.hp == 75)
+	p.add_perk("Cold Blooded")
+	p.position = game.arena.HEALTH_PACK_POS
+	game.tick_drop(dt)
+	assert(p.hp == 200 and not game.health_pack_ready)
+	print("PASS health pack full-health preservation, single use, round restock and perk cap")
 	await create_timer(.8).timeout
 	print("PASS full opening round, sprint to gate, payment, five-second break, second round")
 	quit()

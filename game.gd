@@ -106,7 +106,9 @@ func _physics_process(dt):
 	if waves.tick(dt,pack.size()):
 		var model = R.boss(waves.wave) if old_round!=waves.wave else ""
 		spawn(arena.spawn_point(player.position),model if model else R.roll(waves.wave))
-	if old_round!=waves.wave: sound.play("round",-11)
+	if old_round!=waves.wave:
+		health_pack_ready = true
+		sound.play("round",-11)
 	simulate(dt,bounds)
 	if player.revived:
 		sound.play("revive")

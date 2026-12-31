@@ -72,6 +72,14 @@ func step(dt, movement, target, bounds, sprint=false):
 		aim = position.direction_to(target)
 		look_at(target)
 
+const PACK_HEAL = 35
+
+func use_health_pack():
+	if hp <= 0 or hp >= max_hp: return 0
+	var restored = mini(PACK_HEAL,max_hp-hp)
+	hp += restored
+	return restored
+
 func bite(amount):
 	if immunity <= 0:
 		hurt(amount)

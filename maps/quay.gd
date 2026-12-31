@@ -120,6 +120,9 @@ func bounds():
 	return [Vector3(-15.1 if gates[-1].open else -8.4,0,-8.1),
 		Vector3(15.1 if gates[1].open else 8.4,0,8.1)]
 
+const HEALTH_PACK_POS = Vector3(2.5,0,6.3)
+const LOADER_POS = Vector3(0,0,-7.2)
+
 func build_yard():
 	for side in [-1,1]:
 		var barrier = Node3D.new()
@@ -139,6 +142,7 @@ func build_yard():
 	station("SMG",-6,-7.8,500)
 	station("Pump shotgun",6,-7.8,700)
 	station("Assault rifle",-14.8,-3,950,-1)
+	station("Harpoon rifle",-14.8,-7, Gun.STATS["Harpoon rifle"].price,-1)
 	station("LMG",14.8,-3,1450,1)
 	station("Ammo",5,7.8,150)
 	station("Mystery",-5,7.8,650)

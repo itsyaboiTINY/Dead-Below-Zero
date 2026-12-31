@@ -1,5 +1,5 @@
 extends Node3D
-const MODELS = {"Pistol":"Pistol","SMG":"SMG","Assault rifle":"Rifle","Pump shotgun":"Pump","LMG":"LMG"}
+const MODELS = {"Pistol":"Pistol","SMG":"SMG","Assault rifle":"Rifle","Harpoon rifle":"Rifle","Pump shotgun":"Pump","LMG":"LMG"}
 const LENGTHS = {"Pistol":.85,"SMG":1.06,"Pump":1.32,"Rifle":1.26,"LMG":1.35}
 static var templates = {}
 static var blob_mesh
@@ -95,21 +95,33 @@ func setup(owner_actor,id):
 		equip=0.
 	return chest
 
+var rotor
+
 func update_gun():
-	var w=actor.weapon
+	var w=actor.firing_weapon
 	var next=w.title+str(w.tier)
 	if key==next: return
 	if gun:
 		gun.queue_free()
 		audio.play("switch",-11)
 	key=next
-	model=MODELS[w.title]
+	model="LMG" if w==actor.minigun else MODELS[w.title]
 	gun=part("res://maps/arms.glb",model)
 	body.add_child(gun)
 	bolt=gun.get_node(model+"_Bolt")
 	mag=gun.get_node(model+"_Mag")
 	gun.get_node(model+"_Core").material_override=shade(w.stats.color)
 	tip=.46+LENGTHS[model]
+	rotor=null
+	if w==actor.minigun:
+		rotor=Node3D.new()
+		gun.add_child(rotor)
+		rotor.position.z=-1.14
+		for i in 6:
+			var offset=Vector3(.11,0,0).rotated(Vector3.FORWARD,i*TAU/6)
+			actor.box(rotor,offset,Vector3(.065,.065,.83),"475569")
+			actor.box(rotor,offset+Vector3.FORWARD*.38,Vector3(.07,.07,.06),w.stats.color,false)
+		tip=.46+1.55
 	gun.position=Vector3(0,.93,-.46)
 	equip=.24
 
@@ -119,7 +131,8 @@ func fire():
 
 func animate_weapon(dt):
 	update_gun()
-	var w=actor.weapon
+	var w=actor.firing_weapon
+	if rotor: rotor.rotate_z(dt*recoil*24.)
 	var load_time=clampf(w.remaining/w.stats.reload,0,1)
 	var reload_arc=sin(PI*load_time)
 	equip=maxf(0,equip-dt)
@@ -133,6 +146,52 @@ func animate_weapon(dt):
 	arms[0].rotation.x=.22*kick+.58*reload_arc-.9*lift
 	arms[1].rotation.x=.21*kick-.77*reload_arc-.82*lift
 	arms[1].rotation.y=-.46*reload_arc
+
+var loader
+var boots = []
+var rams = []
+
+# One articulated cargo frame, parked at the dock or following the pilot.
+func build_loader():
+	loader = Node3D.new()
+	add_child(loader)
+	loader.top_level = true
+	actor.box(loader,Vector3(0,.76,.1),Vector3(1.32,.38,.86),"253746")
+	actor.box(loader,Vector3(0,1.38,.48),Vector3(1.18,1.1,.42),"cc6b22")
+	for side in [-1,1]:
+		var boot = Node3D.new()
+		loader.add_child(boot)
+		boots.append(boot)
+		boot.position.x = side*.48
+		actor.box(boot,Vector3(0,.38,0),Vector3(.39,.62,.48),"718698")
+		actor.box(boot,Vector3(0,.16,-.13),Vector3(.52,.3,.86),"203342")
+		actor.box(loader,Vector3(side*.66,1.53,.06),Vector3(.47,.49,.96),"ff982a")
+		actor.box(loader,Vector3(side*.66,1.79,.06),Vector3(.13,.03,.7),"172330")
+		var ram = Node3D.new()
+		loader.add_child(ram)
+		rams.append(ram)
+		ram.position = Vector3(side*.84,1.26,-.47)
+		actor.box(ram,Vector3.ZERO,Vector3(.28,.75,.32),"8296aa")
+		actor.box(ram,Vector3(0,-.35,-.1),Vector3(.48,.46,.62),"ed812a")
+		actor.box(ram,Vector3(0,-.3,-.42),Vector3(.38,.09,.04),"68ffff",false)
+
+func animate_loader(step):
+	var game = actor.get_parent()
+	var mounted = actor.loader_time > 0 and actor.hp > 0
+	var parked = game.loader_ready() and not game.ended
+	if not mounted and not parked:
+		if loader: loader.hide()
+		return
+	if not loader: build_loader()
+	loader.show()
+	loader.global_transform = actor.global_transform if mounted else Transform3D(Basis(Vector3.UP,PI),game.arena.LOADER_POS)
+	var slam = clampf(1.-(game.Gun.LOADER.slam_interval-actor.slam_cooldown)/.32,0,1) if mounted else 0.
+	for i in 2:
+		var swing = step*(1 if i==0 else -1) if mounted else 0.
+		boots[i].position.y = maxf(0,swing)*.22
+		boots[i].position.z = swing*.28
+		rams[i].position.y = 1.26-.5*slam
+		rams[i].position.z = -.47-swing*.1-.22*slam
 
 func animate(dt):
 	clock+=dt
@@ -161,6 +220,7 @@ func animate(dt):
 	head.position=rest+Vector3(0,.026*sin(clock*3.),-.08*stride)
 	head.rotation.x=-.13*stride+hurt
 	if hero:
+		animate_loader(step)
 		if actor.hp<=0:
 			down=minf(1.,down+dt*1.8)
 			body.rotation.x=-1.49*down*down

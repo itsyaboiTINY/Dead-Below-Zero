@@ -8,6 +8,7 @@ func run():
 	await process_frame
 	await process_frame
 	var ui = current_scene.options
+	assert(current_scene.sound.samples.music.resource_path=="res://audio/music.wav")
 	var version = "v" + str(ProjectSettings.get_setting("application/config/version"))
 	for page in ["title", "credits", "settings"]:
 		ui.open(page)

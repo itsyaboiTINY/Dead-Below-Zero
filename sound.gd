@@ -9,6 +9,8 @@ var empty_delay=0.
 var voice_delay=0.
 var groan=2.
 var machinery
+var music
+var music_path = "res://audio/music.wav"
 var last_reload=null
 var rng=RandomNumberGenerator.new()
 
@@ -22,7 +24,7 @@ func _ready():
 		Session.number(settings,"mix",bus,DEFAULTS[i],100)
 		volume(i,settings.get_value("mix",bus,DEFAULTS[i]))
 	for id in "pistol smg pump rifle lmg reload switch empty hit step buy round growl roar captain behemoth howler revive death power wind machinery music".split(" "):
-		samples[id]=load("res://audio/"+id+".wav")
+		samples[id]=load(music_path if id=="music" else "res://audio/"+id+".wav")
 	for i in 20:
 		var v=AudioStreamPlayer.new()
 		v.bus="Effects"
@@ -35,6 +37,10 @@ func _ready():
 		loop.stream.loop_end=loop.stream.get_length()*loop.stream.mix_rate
 		loop.bus="Music" if id=="music" else "Ambience"
 		loop.volume_db=-10
+		if id=="music":
+			music=loop
+			if music_path=="res://audio/cold_start.wav":
+				loop.volume_db=-5
 		add_child(loop)
 		if DisplayServer.get_name()!="headless": loop.play()
 		if id=="machinery": machinery=loop

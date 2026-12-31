@@ -25,6 +25,7 @@ func _notification(what):
 	if what==NOTIFICATION_WM_CLOSE_REQUEST: finish()
 
 func _ready():
+	sound.music_path="res://audio/cold_start.wav"
 	add_child(sound)
 	rules=Session.LEVELS[Session.difficulty]
 	waves.spawn_delay=rules.delay
@@ -70,6 +71,12 @@ func _input(event):
 				message("Damage numbers " + ("ON" if effects.show_damage else "OFF"))
 
 func interact():
+	if at_loader():
+		player.board_loader()
+		loader_round = waves.wave+Gun.LOADER.return_rounds
+		sound.play("power")
+		message("LOADER   /   Sprint to slam")
+		return
 	var paid=points
 	var before=arena.powered
 	var current=player.weapon
@@ -99,13 +106,18 @@ func _physics_process(dt):
 	var previous = player.position
 	player.step(dt,move,target,bounds,Input.is_key_pressed(KEY_SHIFT) or Input.is_action_pressed("pad_sprint"))
 	player.position = arena.constrain(previous,player.position)
+	tick_drop(dt)
+	if player.loader_time > 0 and player.slam_cooldown <= 0 and (Input.is_key_pressed(KEY_SHIFT) or Input.is_action_pressed("pad_sprint")):
+		slam()
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_action_pressed("pad_fire"):
 		shoot()
 	var old_round = waves.wave
 	if waves.tick(dt,pack.size()):
 		var model = R.boss(waves.wave) if old_round!=waves.wave else ""
 		spawn(arena.spawn_point(player.position),model if model else R.roll(waves.wave))
-	if old_round!=waves.wave: sound.play("round",-11)
+	if old_round!=waves.wave:
+		health_pack_ready = true
+		sound.play("round",-11)
 	simulate(dt,bounds)
 	if player.revived:
 		sound.play("revive")
@@ -113,15 +125,38 @@ func _physics_process(dt):
 		message("Second Chance   /   Revived")
 	ended = player.hp <= 0
 	if ended:
+		sound.music.stop()
 		sound.play("death")
 		finish()
 		options.open("over")
 
+func slam():
+	if player.loader_time <= 0 or player.slam_cooldown > 0: return
+	player.slam_cooldown = Gun.LOADER.slam_interval
+	var radius = Gun.LOADER.slam_radius
+	sound.play("pump",-7,.7)
+	effects.shake = -player.aim*.17
+	effects.slam_ring(player.position,radius)
+	for enemy in pack.duplicate():
+		if player.position.distance_squared_to(enemy.position) <= radius*radius and clear_path(player.position,enemy.position):
+			strike(enemy,Gun.LOADER.slam_damage,player.position.direction_to(enemy.position))
+
+func strike(enemy,damage,direction):
+	if player.insta_time > 0 and not enemy.boss:
+		damage = enemy.hp
+	effects.impact(enemy.position+Vector3.UP,damage)
+	if "Frost Rounds" in player.perks:
+		enemy.slow = Catalog.LIST["Frost Rounds"].duration
+	enemy.hit(damage,direction)
+	if enemy.hp == 0:
+		remove_enemy(enemy,true)
+
 func shoot():
-	if not player.weapon.fire():
-		if player.weapon.rounds==0 and player.weapon.remaining<=0: sound.play("empty")
+	var gun = player.firing_weapon
+	if not gun.fire():
+		if gun.rounds==0 and gun.remaining<=0: sound.play("empty")
 		return
-	var stats = player.weapon.stats
+	var stats = gun.stats
 	var origin = player.position+Vector3.UP
 	player.visual.fire()
 	effects.blast(origin,player.aim,stats)
@@ -139,23 +174,30 @@ func shoot():
 				var edge = bounds[1][axis]+.5 if dir[axis]>0 else bounds[0][axis]-.5
 				distance = minf(distance,(edge-origin[axis])/dir[axis])
 		distance = arena.ray_limit(origin,dir,distance)
+		var pierce = stats.get("pierce",false)
+		var second = null
+		var second_distance = distance
 		for enemy in pack:
 			var offset = enemy.position-player.position
 			var along = offset.dot(dir)
-			if along > 0 and along < distance and offset.cross(dir).length() <= .56*enemy.spec.size:
-				distance = along
-				nearest = enemy
+			if along > 0 and along < second_distance and offset.cross(dir).length() <= .56*enemy.spec.size:
+				if along < distance:
+					second = nearest if pierce else null
+					second_distance = distance if pierce else along
+					distance = along
+					nearest = enemy
+				else:
+					second = enemy
+					second_distance = along
+		if second:
+			hits[second] = hits.get(second,0)+stats.damage
+			distance = second_distance
 		effects.trace(origin,dir,distance,stats.color)
 		if nearest:
 			hits[nearest] = hits.get(nearest,0)+stats.damage
 	if not hits.is_empty(): sound.play("hit",-11)
 	for enemy in hits:
-		effects.impact(enemy.position+Vector3.UP,hits[enemy])
-		if "Frost Rounds" in player.perks:
-			enemy.slow = Catalog.LIST["Frost Rounds"].duration
-		enemy.hit(hits[enemy],player.aim)
-		if enemy.hp == 0:
-			remove_enemy(enemy,true)
+		strike(enemy,hits[enemy],player.aim)
 
 func aim_point(mouse):
 	var center = camera.unproject_position(Vector3.UP)

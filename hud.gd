@@ -88,8 +88,17 @@ func status(game,p):
 			slab(x,668,39,39,LINE)
 			slab(x+1,669,37,37,DARK)
 			center(x+19,693,"-",16,FADED)
-	label(514,681,"1 / 2   SWITCH      E   USE",13,PAPER)
-	label(514,703,"SHIFT   RUN        R   RELOAD",12,FADED)
+	if p.minigun_time > 0 or p.insta_time > 0:
+		var instant = p.insta_time > 0
+		var time_left = p.insta_time if instant else p.minigun_time
+		var duration = game.Gun.INSTA_SECONDS if instant else game.Gun.MINIGUN_SECONDS
+		var timer_color = ALERT if time_left < 3 else (Color("ff86db") if instant else GOLD)
+		label(514,682,("INSTA-KILL" if instant else "MINIGUN")+"   %.1f s" % time_left,18,timer_color)
+		stripe(514,695,200,6,LINE)
+		stripe(514,695,200*time_left/duration,6,timer_color)
+	else:
+		label(514,681,"1 / 2   SWITCH      E   USE",13,PAPER)
+		label(514,703,"SHIFT   SLAM     R   RELOAD" if p.loader_time>0 else "SHIFT   RUN        R   RELOAD",12,FADED)
 	stripe(736,664,1,46,LINE)
 	for i in 2:
 		var active = p.slot==i
@@ -138,6 +147,29 @@ func _draw():
 	var waves = game.waves
 	var cam = game.camera
 	world_labels(game,cam)
+	if not game.ended:
+		if p.loader_time > 0:
+			var slam = "SLAM  %.1fs" % p.slam_cooldown if p.slam_cooldown > 0 else "SLAM  SHIFT / L3"
+			badge(Vector2(1020,623),"LOADER  %.1fs    ARMOR  %d    %s" % [p.loader_time,p.plating,slam],ICE)
+		elif game.loader_ready():
+			var dock = cam.unproject_position(game.arena.LOADER_POS)
+			badge(dock+Vector2(0,22),"LOADER  /  FREE",ICE,13)
+	if game.health_pack_ready and not game.ended:
+		var pack_pos = cam.unproject_position(game.arena.HEALTH_PACK_POS)
+		var green = Color("70ffac")
+		slab(pack_pos.x-18,pack_pos.y-15,36,30,DARK,5)
+		stripe(pack_pos.x-11,pack_pos.y-3,22,6,green)
+		stripe(pack_pos.x-3,pack_pos.y-11,6,22,green)
+		badge(pack_pos+Vector2(0,-32),"HEALTH  +%d" % p.PACK_HEAL,green,13)
+	if game.drop_time > 0 and not game.ended:
+		var pos = cam.unproject_position(game.drop_pos)
+		var tint = ALERT if game.drop_time < 3 else (Color("ff86db") if game.insta_drop else GOLD)
+		draw_circle(pos,19,DARK)
+		draw_arc(pos,19,-PI/2,TAU*game.drop_time/game.DROP_SECONDS-PI/2,40,tint,3,true)
+		for i in 6:
+			draw_circle(pos+Vector2.RIGHT.rotated(i*TAU/6+game.drop_time)*10,3,tint)
+		var pickup = "INSTA-KILL" if game.insta_drop else "MINIGUN"
+		badge(pos+Vector2(0,36 if pos.y<120 else -36),pickup+"  %ds" % ceili(game.drop_time),tint)
 	if p.immunity>.4 and not game.ended:
 		var attention = clampf((p.immunity-.4)*4.,0.,1.)
 		var hit = game.hit_dir
@@ -168,8 +200,10 @@ func _draw():
 	var prompt_y = 495 if p.position.z>3.5 else 550
 	if game.notice_time > 0:
 		badge(Vector2(640,prompt_y),game.notice,GOLD,17)
+	elif game.at_loader():
+		badge(Vector2(640,prompt_y),"[E / A]  Pilot loader   /   20s   /   Sprint to slam",ICE,17)
 	elif shop != null:
 		badge(Vector2(640,prompt_y),game.Shop.offer(game,shop).text,ICE,17)
-	if not p.weapon.rounds and p.weapon.remaining<=0:
+	if not p.firing_weapon.rounds and p.firing_weapon.remaining<=0:
 		badge(Vector2(640,prompt_y-40),"EMPTY   /   Find ammo or the free pistol",GOLD,15)
 

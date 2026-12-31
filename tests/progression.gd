@@ -115,7 +115,7 @@ func run():
 			target.queue_free()
 	await create_timer(.8).timeout
 	assert(fx.get_child_count()==0)
-	print("PASS sprint entries announcements hit effects audio shake toggle deaths gates shops ammo mystery and all five guns")
+	print("PASS sprint entries announcements hit effects audio shake toggle deaths gates shops ammo mystery and all guns")
 	quit()
 
 

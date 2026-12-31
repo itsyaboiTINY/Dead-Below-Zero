@@ -21,6 +21,22 @@ func blast(origin,dir,stats):
 	flare.add_child(light)
 	fade(flare,.078)
 
+func slam_ring(at,radius):
+	var ring = MeshInstance3D.new()
+	var mesh = TorusMesh.new()
+	mesh.inner_radius = radius-.12
+	mesh.outer_radius = radius
+	mesh.rings = 36
+	mesh.ring_segments = 6
+	mesh.material = preload("res://actors/visual.gd").shade("65eaff")
+	ring.mesh = mesh
+	add_child(ring)
+	ring.position = at+Vector3.UP*.16
+	ring.scale = Vector3.ONE*.25
+	var pulse = create_tween()
+	pulse.tween_property(ring,"scale",Vector3.ONE,.16)
+	pulse.tween_callback(ring.queue_free)
+
 func fade(node,time):
 	var tween = create_tween()
 	tween.tween_property(node,"scale",Vector3.ZERO,time)

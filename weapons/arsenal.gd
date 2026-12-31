@@ -1,6 +1,20 @@
 extends RefCounted
 
+const MINIGUN_SECONDS = 12.0
+const INSTA_SECONDS = 15.0
+const INSTA_KILLS_REQUIRED = 10
+const LOADER = {first_round=2,return_rounds=3,duration=20.,armor=60,absorb=.5,pace=.85,
+	slam_radius=3.25,slam_damage=120,slam_interval=3.}
+
+# Temporary gear stays outside the Mystery pool.
+static func minigun():
+	var gun = new("LMG")
+	gun.title = "Minigun"
+	gun.stats.merge({damage=95,interval=.05,spread=.042,kick=.045,color="ffae39",unlimited=true},true)
+	return gun
+
 const STATS = {
+	"Harpoon rifle": {mag=5, stock=40, damage=160, interval=.65, reload=2., pellets=1, spread=0., reach=38., kick=.16, pitch=.72, price=1250, pierce=true},
 	"Pistol": {mag=12, stock=72, damage=35, interval=.24, reload=1.1, pellets=1, spread=0., reach=34., kick=.055, pitch=1.3, price=0},
 	"SMG": {mag=32, stock=160, damage=26, interval=.073, reload=1.35, pellets=1, spread=.032, reach=21., kick=.034, pitch=1.7, price=500},
 	"Pump shotgun": {mag=6, stock=42, damage=34, interval=.73, reload=2.1, pellets=8, spread=.21, reach=12., kick=.18, pitch=.65, price=700},
@@ -70,7 +84,8 @@ func tick(dt):
 func fire():
 	if remaining > 0 or cooldown > 0 or rounds == 0:
 		return false
-	rounds -= 1
+	if not stats.get("unlimited",false):
+		rounds -= 1
 	cooldown = stats.interval
 	if rounds == 0:
 		reload_mag()

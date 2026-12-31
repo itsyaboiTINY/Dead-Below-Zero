@@ -6,7 +6,21 @@ Dead Below Zero is a single-player, top-down survival shooter set on a frozen in
 
 ![An earlier gameplay capture showing the starting yard and weapon racks](source/yard-small.png)
 
-## Play the alpha
+## v0.2 in development
+
+Runs feature Cold Start, an original instrumental nu metal loop. Adjust its level in Settings with the Music slider.
+
+Find the green cross just right of the free pistol rack on the south edge. Walk over it to recover up to 35 HP once per round.
+
+Run over the gold Minigun marker within 10 seconds of your fifth kill. Hold fire for up to 12 seconds without using ammo. Your selected weapon returns automatically.
+
+The next drop is pink. Collect Insta-Kill for 15 seconds of one-hit kills against regular enemies. Bosses still take normal damage.
+
+From round two, board the cargo loader between the north weapon racks with E or controller A. Keep shooting and hold sprint to slam nearby enemies. The loader trades speed for protection and lasts up to 20 seconds. It returns three rounds after boarding.
+
+The Harpoon rifle costs 1,250 points at the northwest rack in Maintenance Bay. Line up two enemies to hit both with one shot. It can also appear in the Mystery cache.
+
+## Play the public v0.1 alpha
 
 1. Open [GitHub Releases](https://github.com/itsyaboiTINY/Dead-Below-Zero/releases) and find the v0.1 pre-release. Choose **DeadBelowZero-v0.1-Windows-x64.zip** under Assets. The source archives require the editor.
 2. Compare `Get-FileHash .\DeadBelowZero-v0.1-Windows-x64.zip -Algorithm SHA256` with the attached checksum. Extract all files to a writable folder.
